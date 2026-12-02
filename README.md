@@ -1,2 +1,8 @@
-# Nigeria-Electricity-Supply-Reliability
-Distribution-company performance using national regulator data.
+# Nigeria electricity | DisCo offtake
+Run `python run.py` (Python 3.10+, no dependencies). It validates uniqueness, recomputes the regulator's ratio within rounding tolerance, reconciles company sums to national totals, and regenerates the dashboard and summary.
+
+The 11 DisCos and aggregate values are transcribed from Table 4 of the Nigerian Electricity Regulatory Commission [Q3 2025 report, p.32](https://nerc.gov.ng/wp-content/uploads/2026/01/2025_Q3-Report.pdf#page=38) and [Q4 2025 report, p.31](https://nerc.gov.ng/wp-content/uploads/2026/04/2025_Q4-Report.pdf#page=37). Q3 appears in both source tables and reconciles exactly. Receipts and available PCC are average MWh per hour; percentage-point changes compare published rounded ratios. Port Harcourt is shown as PH in the source.
+
+**Scope:** The ratio is a supplier-side measure; it does not rank reliability at household or firm level. For the requested outage-hours and business-cost analysis, an independent premises/feeder continuity panel and linked business survey would be necessary. 95% is a comparative line, not a determination of sanctions or monthly compliance.
+
+The [World Bank Enterprise Survey outage prevalence](https://data.worldbank.org/indicator/IC.ELC.OUTG.ZS?locations=NG) and [sales-loss indicator](https://data.worldbank.org/indicator/IC.FRM.OUTG.ZS?locations=NG) are national measurements at three survey waves, downloaded as scale-preserved indicators from `https://api.worldbank.org/v2/country/NGA/indicator/{code}?format=json&per_page=100`. The figures describe sampled firms within the provider's covered universe, not all firms, and are not allocated to DisCos. A zero in the published affected-firm sales-loss statistic is not evidence of zero economy-wide harm.
